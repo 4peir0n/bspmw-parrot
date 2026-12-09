@@ -1,40 +1,66 @@
-/* 
-
-    Copyright © 2022 To Cyb3rTh1eveZ																	 
-
-     ██████╗██╗   ██╗██████╗ ██████╗ ██████╗ ████████╗██╗  ██╗ ██╗███████╗██╗   ██╗███████╗███████╗	 
-    ██╔════╝╚██╗ ██╔╝██╔══██╗╚════██╗██╔══██╗╚══██╔══╝██║  ██║███║██╔════╝██║   ██║██╔════╝╚══███╔╝     
-    ██║      ╚████╔╝ ██████╔╝ █████╔╝██████╔╝   ██║   ███████║╚██║█████╗  ██║   ██║█████╗    ███╔╝      
-    ██║       ╚██╔╝  ██╔══██╗ ╚═══██╗██╔══██╗   ██║   ██╔══██║ ██║██╔══╝  ╚██╗ ██╔╝██╔══╝   ███╔╝       
-    ╚██████╗   ██║   ██████╔╝██████╔╝██║  ██║   ██║   ██║  ██║ ██║███████╗ ╚████╔╝ ███████╗███████╗     
-     ╚═════╝   ╚═╝   ╚═════╝ ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝ ╚═╝╚══════╝  ╚═══╝  ╚══════╝╚══════╝     
-
-    Copyright (C) Mahmoud Mohamed (00xWolf)  <https://github.com/mmsaeed509>								 
-    LICENSE © GNU-GPL3
-
- */
+/* Confirm dialog — pentest lab. Palette is injected by wallpaper-theme.sh. */
 
 @import "colors.rasi"
 
 * {
-    background-color:       @background;
-    text-color:             @foreground;
-	  font:				 	"Iosevka 10";
+    font:                       "Iosevka Nerd Font 11";
+    background-color:           transparent;
+    text-color:                 @foreground;
 }
 
 window {
-    width:      			200px;
-    padding:    			20px;
-    border:					2px;
-    border-radius:          10px;
-    border-color:           @selected;
-    location:               center;
-    x-offset:               0;
-    y-offset:               -4%;
+    location:                   center;
+    anchor:                     center;
+    width:                      360px;
+    padding:                    0px;
+    border:                     2px;
+    border-color:               @urgent;
+    border-radius:              14px;
+    background-color:           @background;
 }
 
-entry {
-    expand: 				true;
-    width: 					150px;
-    text-color:				@selected;
+mainbox {
+    spacing:                    14px;
+    padding:                    22px;
+    children:                   [ "message", "listview" ];
+    background-color:           transparent;
+}
+
+message {
+    padding:                    10px;
+    border-radius:              10px;
+    background-color:           @background-alt;
+}
+
+textbox {
+    horizontal-align:           0.5;
+    text-color:                 @foreground;
+}
+
+listview {
+    columns:                    2;
+    lines:                      1;
+    spacing:                    12px;
+    fixed-height:               true;
+    background-color:           transparent;
+}
+
+element {
+    padding:                    14px 10px;
+    border-radius:              10px;
+    background-color:           @background-alt;
+    text-color:                 @foreground;
+    cursor:                     pointer;
+}
+
+element-text {
+    background-color:           transparent;
+    text-color:                 inherit;
+    horizontal-align:           0.5;
+    font:                       "Iosevka Nerd Font Bold 11";
+}
+
+element selected {
+    background-color:           @urgent;
+    text-color:                 @background;
 }

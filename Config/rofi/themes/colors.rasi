@@ -1,9 +1,12 @@
+/* Fallback palette; wallpaper-theme.sh regenerates this from the wallpaper. */
 * {
-background:			#0A0E0F;
-foreground:			#00FF41;
-selected:			#00FF41;
-highlight:			#00FFFF;
-urgent:				#FF0040;
-on:					#00FF41;
-off:				#FF0040;
+    background:     #0A0E0F;
+    background-alt: #141A1C;
+    foreground:     #E6E6E6;
+    selected:       #E0284E;
+    highlight:      #FF99AE;
+    urgent:         #D93052;
+    on:             #FF99AE;
+    off:            #D93052;
+    dim:            #8C7378;
 }

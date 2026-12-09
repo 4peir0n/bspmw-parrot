@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Build the polybar palette from the currently active wallpaper.
+# Build the polybar + rofi palette from the currently active wallpaper.
 # Green and cyan hues are deliberately excluded.
 # Usage: wallpaper-theme.sh [wallpaper-path] [--apply-only]
 #   --apply-only writes the configs but does not restart polybar (session start).
@@ -7,6 +7,7 @@
 POLYBAR_DIR="$HOME/.config/polybar"
 COLORS_FILE="$POLYBAR_DIR/colors.ini"
 PALETTE_FILE="$POLYBAR_DIR/palette.env"
+ROFI_COLORS_FILE="$HOME/.config/rofi/themes/colors.rasi"
 WALLPAPER=""
 APPLY_ONLY=0
 
@@ -94,6 +95,15 @@ URGENT=$(printf '%s\n' "$PAL" | sed -n 's/^URGENT=//p')
 # Never write an empty palette: keep the previous one if extraction failed.
 if [ -z "$ACCENT" ] || [ -z "$OCCUPIED" ] || [ -z "$DIM" ] || [ -z "$URGENT" ]; then
     exit 0
+fi
+
+ROFI_COLORS=$(printf '/* Generated from wallpaper palette by wallpaper-theme.sh */\n* {\n    background:     #0A0E0F;\n    background-alt: #141A1C;\n    foreground:     #E6E6E6;\n    selected:       %s;\n    highlight:      %s;\n    urgent:         %s;\n    on:             %s;\n    off:            %s;\n    dim:            %s;\n}\n' \
+    "$ACCENT" "$OCCUPIED" "$URGENT" "$OCCUPIED" "$URGENT" "$DIM")
+mkdir -p "$(dirname "$ROFI_COLORS_FILE")"
+OLD_ROFI=""
+[ -f "$ROFI_COLORS_FILE" ] && OLD_ROFI=$(cat "$ROFI_COLORS_FILE")
+if [ "$ROFI_COLORS" != "$OLD_ROFI" ]; then
+    printf '%s\n' "$ROFI_COLORS" > "$ROFI_COLORS_FILE"
 fi
 
 NEW_PALETTE=$(printf 'ACCENT=%s\nOCCUPIED=%s\nDIM=%s\nURGENT=%s\n' \

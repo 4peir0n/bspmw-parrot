@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
+# Confirmation prompt for destructive actions.
 
-rofi -dmenu\
-     -i\
-     -no-fixed-num-lines\
-     -p "Are You Sure? : "\
-     -theme ~/.config/rofi/themes/confirm.rasi
+msg="${1:-Are you sure?}"
+printf '%s\n%s\n' "Yes" "No" | rofi -dmenu \
+    -i \
+    -no-fixed-num-lines \
+    -p "$msg" \
+    -theme "$HOME/.config/rofi/themes/confirm.rasi" \
+    -mesg "Confirm action"

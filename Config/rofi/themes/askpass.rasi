@@ -1,40 +1,53 @@
-/* 
-
-    Copyright © 2022 To Cyb3rTh1eveZ																	 
-
-     ██████╗██╗   ██╗██████╗ ██████╗ ██████╗ ████████╗██╗  ██╗ ██╗███████╗██╗   ██╗███████╗███████╗	 
-    ██╔════╝╚██╗ ██╔╝██╔══██╗╚════██╗██╔══██╗╚══██╔══╝██║  ██║███║██╔════╝██║   ██║██╔════╝╚══███╔╝     
-    ██║      ╚████╔╝ ██████╔╝ █████╔╝██████╔╝   ██║   ███████║╚██║█████╗  ██║   ██║█████╗    ███╔╝      
-    ██║       ╚██╔╝  ██╔══██╗ ╚═══██╗██╔══██╗   ██║   ██╔══██║ ██║██╔══╝  ╚██╗ ██╔╝██╔══╝   ███╔╝       
-    ╚██████╗   ██║   ██████╔╝██████╔╝██║  ██║   ██║   ██║  ██║ ██║███████╗ ╚████╔╝ ███████╗███████╗     
-     ╚═════╝   ╚═╝   ╚═════╝ ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝ ╚═╝╚══════╝  ╚═══╝  ╚══════╝╚══════╝     
-
-    Copyright (C) Mahmoud Mohamed (00xWolf)  <https://github.com/mmsaeed509>								 
-    LICENSE © GNU-GPL3
-
- */
+/* Askpass / prompt — pentest lab. Palette is injected by wallpaper-theme.sh. */
 
 @import "colors.rasi"
 
 * {
-    background-color:       @background;
-    text-color:             @foreground;
-	font:				 	"Iosevka 10";
+    font:                       "Iosevka Nerd Font 11";
+    background-color:           transparent;
+    text-color:                 @foreground;
 }
 
 window {
-    width:      			250px;
-    padding:    			20px;
-    border:					2px;
-    border-radius:          10px;
-    border-color:           @selected;
-    location:               center;
-    x-offset:               0;
-    y-offset:               -4%;
+    location:                   center;
+    anchor:                     center;
+    width:                      420px;
+    padding:                    0px;
+    border:                     2px;
+    border-color:               @selected;
+    border-radius:              14px;
+    background-color:           @background;
+}
+
+mainbox {
+    spacing:                    0px;
+    padding:                    20px;
+    children:                   [ "inputbar" ];
+    background-color:           transparent;
+}
+
+inputbar {
+    spacing:                    10px;
+    padding:                    12px 14px;
+    border-radius:              10px;
+    background-color:           @background-alt;
+    children:                   [ "prompt", "entry" ];
+}
+
+prompt {
+    padding:                    4px 10px;
+    border-radius:              8px;
+    background-color:           @selected;
+    text-color:                 @background;
+    font:                       "Iosevka Nerd Font Bold 11";
 }
 
 entry {
-    expand: 				true;
-    width: 					150px;
-    text-color:				@selected;
+    expand:                     true;
+    padding:                    4px 2px;
+    background-color:           transparent;
+    text-color:                 @foreground;
+    placeholder:                "authenticate...";
+    placeholder-color:          @dim;
+    cursor:                     text;
 }

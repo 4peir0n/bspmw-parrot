@@ -1,203 +1,176 @@
-/* 
-
-    Copyright © 2022 To Cyb3rTh1eveZ																	 
-
-     ██████╗██╗   ██╗██████╗ ██████╗ ██████╗ ████████╗██╗  ██╗ ██╗███████╗██╗   ██╗███████╗███████╗	 
-    ██╔════╝╚██╗ ██╔╝██╔══██╗╚════██╗██╔══██╗╚══██╔══╝██║  ██║███║██╔════╝██║   ██║██╔════╝╚══███╔╝     
-    ██║      ╚████╔╝ ██████╔╝ █████╔╝██████╔╝   ██║   ███████║╚██║█████╗  ██║   ██║█████╗    ███╔╝      
-    ██║       ╚██╔╝  ██╔══██╗ ╚═══██╗██╔══██╗   ██║   ██╔══██║ ██║██╔══╝  ╚██╗ ██╔╝██╔══╝   ███╔╝       
-    ╚██████╗   ██║   ██████╔╝██████╔╝██║  ██║   ██║   ██║  ██║ ██║███████╗ ╚████╔╝ ███████╗███████╗     
-     ╚═════╝   ╚═╝   ╚═════╝ ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝ ╚═╝╚══════╝  ╚═══╝  ╚══════╝╚══════╝     
-
-    Copyright (C) Mahmoud Mohamed (Ozil)  <https://github.com/mmsaeed509>								 
-    LICENSE © GNU-GPL3
-
- */
+/* Launcher — pentest lab. Palette is injected by wallpaper-theme.sh. */
 
 configuration {
-    location: 						0;
-    fixed-num-lines: 				true;
-    show-icons: 					true;
-    sidebar-mode: 					true;
-    scroll-method: 					1;
-    window-format: 					"[{w}] ··· {c} ···   {t}";
-    click-to-exit: 					true;
-    combi-hide-mode-prefix: 		false;
-    display-window: 				"  ";
-    display-windowcd: 				"  ";
-    display-run: 					" RUN   ";
-    display-ssh: 					" SSH  ";
-    display-drun: 					" APPS  ";
-    display-combi: 					"  ";
+    modi:                       "drun,run,window,ssh";
+    show-icons:                 true;
+    display-drun:               " ";
+    display-run:                " ";
+    display-window:             " ";
+    display-ssh:                "󰣀 ";
+    drun-display-format:        "{name}";
+    window-format:              "{w} · {c} · {t}";
+    font:                       "Iosevka Nerd Font 11";
+    icon-theme:                 "Papirus-Dark";
+    terminal:                   "kitty";
+    hover-select:               true;
+    me-select-entry:            "";
+    me-accept-entry:            "MousePrimary";
+    scroll-method:              1;
 }
 
 @import "colors.rasi"
 
 * {
-    font:                           "Iosevka 12";
-    background-color:             	@background;
+    background-color:           transparent;
+    text-color:                 @foreground;
 }
 
 window {
-    border: 						15px;
-    border-color: 					@selected;
-    border-radius: 					15px;
-    width: 							500px;
-    height: 						0px;
-}
-
-prompt {
-    spacing: 						0;
-    border: 						0;
-    border-radius: 					5px;
-    background-color:             	@selected;
-    text-color: 					@background;
-    padding:    					6px 10px 6px 10px;
-}
-
-textbox-prompt-colon {
-    expand: 						true;
-    str: 							"";
-    padding:    					6px 4px 6px 4px;
-    text-color: 					blue;
-}
-
-entry {
-    spacing:    					0;
-    expand:                         true;
-    horizontal-align:               0;
-    background-color:             	@selected;
-    text-color: 					@background;
-    placeholder-color:              @background;
-    placeholder:                    " Search... ";
-    padding:    					6px ;
-    border: 						2px ;
-    border-color: 					@selected;
-    border-radius: 					5px;
-}
-
-case-indicator {
-    spacing:    					0;
-    text-color: 					@foreground;
-}
-
-inputbar {
-    spacing:    					0px;
-    text-color: 					@foreground;
-    border: 						0px;
-    border-color: 					@selected;
-    border-radius: 					5px;
-    children: 						[ prompt,textbox-prompt-colon,entry ];
+    location:                   center;
+    anchor:                     center;
+    width:                      760px;
+    border:                     2px;
+    border-color:               @selected;
+    border-radius:              16px;
+    background-color:           @background;
 }
 
 mainbox {
-    border: 						5px;
-    // border-color: 					@selected;
-    border-radius:                  10px;
-    spacing: 						6px;
-    padding: 						10px;
+    spacing:                    14px;
+    padding:                    18px;
+    background-color:           transparent;
+    children:                   [ "inputbar", "message", "listview", "mode-switcher" ];
 }
 
+/* --- command line: where the operator types --- */
+inputbar {
+    spacing:                    10px;
+    padding:                    12px 14px;
+    border:                     2px;
+    border-color:               @selected;
+    border-radius:              12px;
+    background-color:           @background-alt;
+    text-color:                 @foreground;
+    children:                   [ "prompt", "entry" ];
+}
+
+prompt {
+    padding:                    4px 10px;
+    border-radius:              8px;
+    background-color:           @selected;
+    text-color:                 @background;
+    font:                       "Iosevka Nerd Font Bold 11";
+}
+
+entry {
+    expand:                     true;
+    padding:                    4px 2px;
+    background-color:           transparent;
+    text-color:                 @foreground;
+    placeholder:                "search tools, commands, targets...";
+    placeholder-color:          @dim;
+    cursor:                     text;
+}
+
+/* --- result list --- */
 listview {
-    lines:							7;
-    columns:						1;
-    fixed-height: 					2;
-    border-radius:                  10px;
-    border: 						0px;
-    border-color: 					@foreground;
-    spacing: 						2px;
-    scrollbar: 						false;
-    padding: 						4px 0px 0px;
-}
-
-element-text, element-icon {
-    background-color: inherit;
-    text-color:       inherit;
+    columns:                    2;
+    lines:                      7;
+    cycle:                      true;
+    dynamic:                    true;
+    scrollbar:                  false;
+    layout:                     vertical;
+    spacing:                    6px;
+    background-color:           transparent;
 }
 
 element {
-    border: 						2px;
-    border-radius:                  10px;
-    padding: 						7px;
-}
-element normal.normal {
-    background-color: 				@background;
-    text-color:       				@on;
-}
-element normal.urgent {
-    background-color: 				@background;
-    text-color:       				@off;
-}
-element normal.active {
-    background-color: 				@background;
-    text-color:       				@on;
-}
-element selected.normal {
-    background-color: 				@selected;
-    text-color:       				@background;
-    border: 						2px;
-    border-color: 					@selected;
-}
-element selected.urgent {
-    background-color: 				@background;
-    text-color:       				@off;
-}
-element selected.active {
-    background-color: 				@background;
-    text-color:       				@selected;
-}
-element alternate.normal {
-    background-color: 				@background;
-    text-color:       				@on;
-}
-element alternate.urgent {
-    background-color: 				@background;
-    text-color:       				@foreground;
-}
-element alternate.active {
-    background-color: 				@background;
-    text-color:       				@foreground;
+    spacing:                    10px;
+    padding:                    10px 12px;
+    border-radius:              10px;
+    background-color:           transparent;
+    text-color:                 @foreground;
+    cursor:                     pointer;
 }
 
-sidebar {
-    border:       					5px;
-    border-color: 					@selected;
-    border-radius: 					10px;
+element-icon {
+    size:                       22px;
+    background-color:           transparent;
+    cursor:                     inherit;
+}
+
+element-text {
+    background-color:           transparent;
+    text-color:                 inherit;
+    vertical-align:             0.5;
+    highlight:                  bold underline;
+    cursor:                     inherit;
+}
+
+element normal.normal {
+    background-color:           transparent;
+    text-color:                 @foreground;
+}
+element normal.active {
+    background-color:           @background-alt;
+    text-color:                 @highlight;
+}
+element normal.urgent {
+    background-color:           @background-alt;
+    text-color:                 @urgent;
+}
+element selected.normal {
+    background-color:           @selected;
+    text-color:                 @background;
+}
+element selected.active {
+    background-color:           @highlight;
+    text-color:                 @background;
+}
+element selected.urgent {
+    background-color:           @urgent;
+    text-color:                 @background;
+}
+element alternate.normal {
+    background-color:           transparent;
+    text-color:                 @foreground;
+}
+element alternate.active {
+    background-color:           @background-alt;
+    text-color:                 @highlight;
+}
+element alternate.urgent {
+    background-color:           @background-alt;
+    text-color:                 @urgent;
+}
+
+/* --- mode switcher: drun / run / window / ssh --- */
+mode-switcher {
+    spacing:                    10px;
+    background-color:           transparent;
 }
 
 button {
-    margin: 						5px 0px 0px 0px;
-    horizontal-align:               0.5;
-    vertical-align:                 0.5;
-    padding: 						7px;
-    text-color: 					@foreground;
-    border: 						0px;
-    border-radius: 					10px;
-    border-color: 					@selected;
+    padding:                    10px 12px;
+    border-radius:              10px;
+    background-color:           @background-alt;
+    text-color:                 @dim;
+    cursor:                     pointer;
 }
 
 button selected {
-    background-color:             	@selected;
-    text-color: 					@background;
-    border: 						0px;
-    border-radius: 					10px;
-    border-color: 					@selected;
-}
-
-scrollbar {
-    width:        					4px;
-    border:       					0px;
-    handle-color: 					@foreground;
-    handle-width: 					8px;
-    padding:      					0;
+    background-color:           @selected;
+    text-color:                 @background;
 }
 
 message {
-    border: 						0px;
-    border-color: 					@selected;
-    padding: 						1px;
+    padding:                    10px;
+    border-radius:              10px;
+    background-color:           @background-alt;
 }
 
 textbox {
-    text-color: 					@foreground;
+    background-color:           transparent;
+    text-color:                 @highlight;
+    vertical-align:             0.5;
 }
