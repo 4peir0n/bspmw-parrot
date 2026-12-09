@@ -13,7 +13,7 @@ configuration {
     font:                       "Iosevka Nerd Font 11";
     icon-theme:                 "Papirus-Dark";
     terminal:                   "kitty";
-    hover-select:               true;
+    hover-select:               false;
     me-select-entry:            "";
     me-accept-entry:            "MousePrimary";
     scroll-method:              1;

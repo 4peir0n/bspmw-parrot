@@ -3,9 +3,10 @@
 configuration {
     show-icons:                 true;
     font:                       "Iosevka Nerd Font 10";
-    hover-select:               true;
+    hover-select:               false;
     me-select-entry:            "";
     me-accept-entry:            "MousePrimary";
+    scroll-method:              1;
 }
 
 @import "colors.rasi"
@@ -18,7 +19,7 @@ configuration {
 window {
     location:                   center;
     anchor:                     center;
-    width:                      1120px;
+    width:                      1180px;
     border:                     2px;
     border-color:               @selected;
     border-radius:              16px;
@@ -26,8 +27,8 @@ window {
 }
 
 mainbox {
-    spacing:                    14px;
-    padding:                    18px;
+    spacing:                    16px;
+    padding:                    20px;
     children:                   [ "inputbar", "listview" ];
     background-color:           transparent;
 }
@@ -54,39 +55,51 @@ entry {
     expand:                     true;
     padding:                    4px 2px;
     text-color:                 @foreground;
-    placeholder:                "pick a wallpaper — palette follows the image...";
+    placeholder:                "filter · click or Enter to apply · scroll with wheel...";
     placeholder-color:          @dim;
     cursor:                     text;
 }
 
 listview {
-    columns:                    4;
-    lines:                      3;
-    spacing:                    14px;
-    cycle:                      true;
-    dynamic:                    true;
-    scrollbar:                  false;
+    columns:                    2;
+    lines:                      2;
+    spacing:                    18px;
+    cycle:                      false;
+    dynamic:                    false;
+    scrollbar:                  true;
     layout:                     vertical;
     fixed-columns:              true;
+    flow:                       horizontal;
     background-color:           transparent;
+}
+
+scrollbar {
+    width:                      6px;
+    handle-width:               6px;
+    handle-color:               @selected;
+    border-radius:              8px;
+    background-color:           @background-alt;
 }
 
 element {
     orientation:                vertical;
-    spacing:                    8px;
-    padding:                    10px;
-    border-radius:              12px;
+    spacing:                    10px;
+    padding:                    12px;
+    border-radius:              14px;
+    border:                     2px;
+    border-color:               transparent;
     background-color:           @background-alt;
     cursor:                     pointer;
 }
 
 element selected {
     background-color:           @selected;
+    border-color:               @highlight;
     text-color:                 @background;
 }
 
 element-icon {
-    size:                       180px;
+    size:                       320px;
     horizontal-align:           0.5;
     cursor:                     inherit;
 }
