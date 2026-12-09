@@ -6,4 +6,4 @@ configuration {
   hide-scrollbar:     true;
   disable-history:    false;
 }
-@theme "$HOME/.config/rofi/themes/launcher.rasi"
+@theme "themes/launcher.rasi"
