@@ -38,6 +38,9 @@ done
 
 if [ -n "$lang" ]; then
     lang=$(printf '%s' "$lang" | tr '[:upper:]' '[:lower:]')
-    exec bat --theme "$(theme_for_lang "$lang")" "$@"
+    export BAT_THEME="$(theme_for_lang "$lang")"
 fi
-exec bat "$@"
+
+bat_bin="bat"
+command -v bat >/dev/null 2>&1 || bat_bin="batcat"
+exec "$bat_bin" "$@"

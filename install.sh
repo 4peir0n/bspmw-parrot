@@ -88,7 +88,7 @@ backup_existing() {
 }
 
 # ---------------------------------------------------------------- packages
-REQUIRED='bspwm sxhkd polybar rofi picom feh scrot flameshot xclip bat lsd fzf zsh imagemagick git curl python3-pwntools zsh-syntax-highlighting zsh-autosuggestions'
+REQUIRED='bspwm sxhkd polybar rofi picom feh scrot flameshot xclip fzf zsh imagemagick git curl python3-pwntools zsh-syntax-highlighting zsh-autosuggestions'
 OPTIONAL='scrub locate fastfetch acpi ranger seclists numlockx zsh-autocomplete'
 
 install_packages() {
@@ -169,7 +169,7 @@ install_files() {
     run chmod +x "$HOME/.config/polybar/"*.sh
     run chmod +x "$HOME/.config/rofi/bin/"*
 
-    # Bundled binaries reproduce the exact terminal and editor of the source setup.
+    # Bundled binaries reproduce the exact terminal/editor/tooling of the source setup.
     if [ -d "$SRC/opt/kitty" ]; then
         log "Installing bundled kitty to /opt/kitty"
         sudo_run mkdir -p /opt/kitty
@@ -180,6 +180,14 @@ install_files() {
         log "Installing bundled Neovim to /opt/nvim"
         sudo_run mkdir -p /opt/nvim
         sudo_run cp -a "$SRC/opt/nvim/." /opt/nvim/
+    fi
+    if [ -d "$SRC/assets/bin" ]; then
+        log "Installing bundled bat and lsd"
+        for bin in bat lsd; do
+            if [ -f "$SRC/assets/bin/$bin" ]; then
+                sudo_run install -m 0755 "$SRC/assets/bin/$bin" "/usr/local/bin/$bin"
+            fi
+        done
     fi
 
     # zsh-sudo is distributed as a plain plugin file, not an apt package here.
@@ -266,6 +274,7 @@ verify() {
     for cmd in bspwm sxhkd polybar picom rofi feh flameshot bat lsd fzf zsh; do
         if [ "$DRY_RUN" -eq 1 ]; then printf '    (dry-run) check %s\n' "$cmd"
         elif command -v "$cmd" >/dev/null 2>&1; then printf '    ok   %s\n' "$cmd"
+        elif [ "$cmd" = bat ] && command -v batcat >/dev/null 2>&1; then printf '    ok   batcat (bat)\n'
         else printf '    MISS %s\n' "$cmd"; missing="$missing $cmd"; fi
     done
     if [ -n "$missing" ]; then warn "Missing commands:$missing"; else ok "All key commands available"; fi

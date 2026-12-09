@@ -6,9 +6,10 @@ fzf-powered zsh and per-language `bat` themes.
 
 This is a full-fidelity snapshot: all 60 wallpapers, the exact kitty 0.43.1
 bundle and the exact Neovim build are included, so a fresh install looks the
-same as the machine this came from. The repository is about 322 MB and also
-includes Python 2.7.18 and pwntools. VS Code is not bundled: install it from
-the official Microsoft apt repository if you need it.
+same as the machine this came from. It also includes Python 2.7.18 and
+pwntools. `bat` and `lsd` are installed from the bundled release binaries
+(pinned to v0.27.0 and v1.2.0) instead of apt. VS Code is not bundled:
+install it from the official Microsoft apt repository if you need it.
 
 ## Quick start
 
@@ -46,6 +47,8 @@ does not reboot or delete anything without copying it to
   `background_opacity 0.8`, neutral white foreground and softened ANSI colors.
 - **Shell**: zsh with autosuggestions, syntax highlighting, sudo plugin, fzf
   bindings, powerlevel10k, and `lsd`/`bat` aliases.
+- **CLI tools**: `bat` v0.27.0 and `lsd` v1.2.0 installed from bundled
+  release binaries into `/usr/local/bin`.
 - **Editor**: the bundled Neovim installed to `/opt/nvim`, plus the NvChad
   configuration under `Config/nvim`.
 
