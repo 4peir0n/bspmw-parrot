@@ -1,0 +1,100 @@
+/* Wallpaper gallery — pentest lab. Palette is injected by wallpaper-theme.sh. */
+
+configuration {
+    show-icons:                 true;
+    font:                       "Iosevka Nerd Font 10";
+    hover-select:               true;
+    me-select-entry:            "";
+    me-accept-entry:            "MousePrimary";
+}
+
+@import "colors.rasi"
+
+* {
+    background-color:           transparent;
+    text-color:                 @foreground;
+}
+
+window {
+    location:                   center;
+    anchor:                     center;
+    width:                      1120px;
+    border:                     2px;
+    border-color:               @selected;
+    border-radius:              16px;
+    background-color:           @background;
+}
+
+mainbox {
+    spacing:                    14px;
+    padding:                    18px;
+    children:                   [ "inputbar", "listview" ];
+    background-color:           transparent;
+}
+
+inputbar {
+    spacing:                    10px;
+    padding:                    12px 14px;
+    border:                     2px;
+    border-color:               @selected;
+    border-radius:              12px;
+    background-color:           @background-alt;
+    children:                   [ "prompt", "entry" ];
+}
+
+prompt {
+    padding:                    4px 10px;
+    border-radius:              8px;
+    background-color:           @selected;
+    text-color:                 @background;
+    font:                       "Iosevka Nerd Font Bold 11";
+}
+
+entry {
+    expand:                     true;
+    padding:                    4px 2px;
+    text-color:                 @foreground;
+    placeholder:                "pick a wallpaper — palette follows the image...";
+    placeholder-color:          @dim;
+    cursor:                     text;
+}
+
+listview {
+    columns:                    4;
+    lines:                      3;
+    spacing:                    14px;
+    cycle:                      true;
+    dynamic:                    true;
+    scrollbar:                  false;
+    layout:                     vertical;
+    fixed-columns:              true;
+    background-color:           transparent;
+}
+
+element {
+    orientation:                vertical;
+    spacing:                    8px;
+    padding:                    10px;
+    border-radius:              12px;
+    background-color:           @background-alt;
+    cursor:                     pointer;
+}
+
+element selected {
+    background-color:           @selected;
+    text-color:                 @background;
+}
+
+element-icon {
+    size:                       180px;
+    horizontal-align:           0.5;
+    cursor:                     inherit;
+}
+
+element-text {
+    horizontal-align:           0.5;
+    vertical-align:             0.5;
+    text-color:                 inherit;
+    highlight:                  bold;
+    cursor:                     inherit;
+}

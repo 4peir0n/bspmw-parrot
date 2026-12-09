@@ -1,9 +1,36 @@
 #!/usr/bin/env bash
-# Rofi script mode: pick a wallpaper and apply the matching palette.
+# Rofi script mode: wallpaper gallery. Outputs entries with thumbnail icons.
 set -euo pipefail
 
 DIR="$HOME/Desktop/Wallpapers"
 THEME_SCRIPT="$HOME/.config/polybar/wallpaper-theme.sh"
+CACHE="$HOME/.cache/rofi-wallpapers"
+mkdir -p "$CACHE"
+
+thumb_for() {
+    local src="$1" name ext out
+    name=$(basename "$src")
+    ext="${name##*.}"
+    out="$CACHE/${name}.png"
+    if [ -f "$out" ] && [ "$out" -nt "$src" ]; then
+        printf '%s' "$out"
+        return 0
+    fi
+    case "${ext,,}" in
+        webp|avif)
+            if command -v python3 >/dev/null 2>&1; then
+                python3 - "$src" "$out" <<'PY' >/dev/null 2>&1 && { printf '%s' "$out"; return 0; }
+import sys
+from PIL import Image
+img = Image.open(sys.argv[1]).convert('RGB')
+img.thumbnail((480, 270))
+img.save(sys.argv[2], 'PNG')
+PY
+            fi
+            ;;
+    esac
+    printf '%s' "$src"
+}
 
 apply_wp() {
     local wp="$1"
@@ -19,9 +46,10 @@ pick_random() {
 }
 
 selection="${1:-}"
-if [ -n "$selection" ]; then
+# Rofi script-mode: ROFI_RETV==0 on first call (list entries), 1 when user selected.
+if [ "${ROFI_RETV:-0}" = "1" ] && [ -n "$selection" ]; then
     case "$selection" in
-        "  Random (same as Super+W)")
+        "  Random")
             wp=$(pick_random)
             [ -n "${wp:-}" ] && apply_wp "$wp"
             ;;
@@ -33,7 +61,10 @@ if [ -n "$selection" ]; then
     exit 0
 fi
 
-printf '%s\n' "  Random (same as Super+W)"
-find "$DIR" -maxdepth 1 -type f \
-    \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) \
-    -printf '%f\n' | sort -f
+printf '%s\0icon\x1f%s\n' "  Random" "view-refresh-symbolic"
+while IFS= read -r f; do
+    name=$(basename "$f")
+    icon=$(thumb_for "$f")
+    printf '%s\0icon\x1f%s\n' "$name" "$icon"
+done < <(find "$DIR" -maxdepth 1 -type f \
+    \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | sort -f)

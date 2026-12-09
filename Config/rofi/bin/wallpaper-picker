@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Open the wallpaper gallery (rofi) with image previews.
+DIR="$HOME/.config/rofi"
+exec rofi -modi "wall:$DIR/bin/wallpaper" -show wall -theme "$DIR/themes/wallpaper.rasi" -show-icons

@@ -92,12 +92,14 @@ element {
     background-color:           transparent;
     text-color:                 @foreground;
     cursor:                     pointer;
+    orientation:                horizontal;
 }
 
 element-icon {
     size:                       22px;
     background-color:           transparent;
     cursor:                     inherit;
+    vertical-align:             0.5;
 }
 
 element-text {
@@ -106,6 +108,33 @@ element-text {
     vertical-align:             0.5;
     highlight:                  bold underline;
     cursor:                     inherit;
+}
+
+/* --- wallpaper gallery mode: big previews --- */
+@media ( enabled: env(ROFI_WALL, false) ) {
+    window {
+        width:                  1100px;
+    }
+    listview {
+        columns:                4;
+        lines:                  2;
+        spacing:                14px;
+        fixed-columns:          true;
+    }
+    element {
+        orientation:            vertical;
+        padding:                10px;
+        spacing:                8px;
+        border-radius:          12px;
+    }
+    element-icon {
+        size:                   180px;
+        horizontal-align:       0.5;
+    }
+    element-text {
+        horizontal-align:       0.5;
+        vertical-align:         0.5;
+    }
 }
 
 element normal.normal {
