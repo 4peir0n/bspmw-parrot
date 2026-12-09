@@ -1,9 +1,9 @@
 configuration {
   show-icons:         true;
-  icon-theme:         "Zafiro";
-  terminal:           "alacritty";
-  cycle:              false;
-  hide-scrollbar:     true;
+  icon-theme:         "Papirus-Dark";
+  terminal:           "kitty";
+  modi:               "drun,run,window,ssh,wall:~/.config/rofi/bin/wallpaper";
+  drun-display-format:"{name}";
   disable-history:    false;
 }
 @theme "themes/launcher.rasi"

@@ -1,12 +1,13 @@
 /* Launcher — pentest lab. Palette is injected by wallpaper-theme.sh. */
 
 configuration {
-    modi:                       "drun,run,window,ssh";
+    modi:                       "drun,run,window,ssh,wall:~/.config/rofi/bin/wallpaper";
     show-icons:                 true;
     display-drun:               " ";
     display-run:                " ";
     display-window:             " ";
     display-ssh:                "󰣀 ";
+    display-wall:               "󰸉 ";
     drun-display-format:        "{name}";
     window-format:              "{w} · {c} · {t}";
     font:                       "Iosevka Nerd Font 11";
@@ -67,7 +68,7 @@ entry {
     padding:                    4px 2px;
     background-color:           transparent;
     text-color:                 @foreground;
-    placeholder:                "search tools, commands, targets...";
+    placeholder:                "tools / commands / windows / ssh / wallpaper...";
     placeholder-color:          @dim;
     cursor:                     text;
 }

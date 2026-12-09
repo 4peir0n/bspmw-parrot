@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Rofi script mode: pick a wallpaper and apply the matching palette.
+set -euo pipefail
+
+DIR="$HOME/Desktop/Wallpapers"
+THEME_SCRIPT="$HOME/.config/polybar/wallpaper-theme.sh"
+
+apply_wp() {
+    local wp="$1"
+    [ -f "$wp" ] || exit 0
+    feh --bg-fill "$wp"
+    "$THEME_SCRIPT" "$wp" >/dev/null 2>&1 &
+    disown 2>/dev/null || true
+}
+
+pick_random() {
+    find "$DIR" -maxdepth 1 -type f \
+        \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | shuf -n 1
+}
+
+selection="${1:-}"
+if [ -n "$selection" ]; then
+    case "$selection" in
+        "  Random (same as Super+W)")
+            wp=$(pick_random)
+            [ -n "${wp:-}" ] && apply_wp "$wp"
+            ;;
+        *)
+            wp="$DIR/$selection"
+            [ -f "$wp" ] && apply_wp "$wp"
+            ;;
+    esac
+    exit 0
+fi
+
+printf '%s\n' "  Random (same as Super+W)"
+find "$DIR" -maxdepth 1 -type f \
+    \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) \
+    -printf '%f\n' | sort -f
