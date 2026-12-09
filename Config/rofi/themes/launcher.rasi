@@ -13,7 +13,7 @@ configuration {
     font:                       "Iosevka Nerd Font 11";
     icon-theme:                 "Papirus-Dark";
     terminal:                   "kitty";
-    hover-select:               true;
+    hover-select:               false;
     me-select-entry:            "";
     me-accept-entry:            "MousePrimary";
     scroll-method:              1;
@@ -77,11 +77,13 @@ entry {
 listview {
     columns:                    2;
     lines:                      7;
-    cycle:                      true;
+    cycle:                      false;
     dynamic:                    true;
-    scrollbar:                  false;
+    scrollbar:                  true;
     layout:                     vertical;
+    flow:                       horizontal;
     spacing:                    6px;
+    fixed-columns:              true;
     background-color:           transparent;
 }
 
