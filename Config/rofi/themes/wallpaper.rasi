@@ -3,7 +3,7 @@
 configuration {
     show-icons:                 true;
     font:                       "Iosevka Nerd Font 10";
-    hover-select:               false;
+    hover-select:               true;
     me-select-entry:            "";
     me-accept-entry:            "MousePrimary";
     scroll-method:              1;
