@@ -75,14 +75,14 @@ entry {
 
 /* --- result list --- */
 listview {
-    columns:                    1;
-    lines:                      8;
+    columns:                    2;
+    lines:                      7;
     cycle:                      false;
-    dynamic:                    true;
+    dynamic:                    false;
     scrollbar:                  true;
     layout:                     vertical;
     spacing:                    6px;
-    fixed-height:               false;
+    fixed-height:               true;
     background-color:           transparent;
 }
 
@@ -109,99 +109,4 @@ element-text {
     vertical-align:             0.5;
     highlight:                  bold underline;
     cursor:                     inherit;
-}
-
-/* --- wallpaper gallery mode: big previews --- */
-@media ( enabled: env(ROFI_WALL, false) ) {
-    window {
-        width:                  1100px;
-    }
-    listview {
-        columns:                4;
-        lines:                  2;
-        spacing:                14px;
-        fixed-columns:          true;
-    }
-    element {
-        orientation:            vertical;
-        padding:                10px;
-        spacing:                8px;
-        border-radius:          12px;
-    }
-    element-icon {
-        size:                   180px;
-        horizontal-align:       0.5;
-    }
-    element-text {
-        horizontal-align:       0.5;
-        vertical-align:         0.5;
-    }
-}
-
-element normal.normal {
-    background-color:           transparent;
-    text-color:                 @foreground;
-}
-element normal.active {
-    background-color:           @background-alt;
-    text-color:                 @highlight;
-}
-element normal.urgent {
-    background-color:           @background-alt;
-    text-color:                 @urgent;
-}
-element selected.normal {
-    background-color:           @selected;
-    text-color:                 @background;
-}
-element selected.active {
-    background-color:           @highlight;
-    text-color:                 @background;
-}
-element selected.urgent {
-    background-color:           @urgent;
-    text-color:                 @background;
-}
-element alternate.normal {
-    background-color:           transparent;
-    text-color:                 @foreground;
-}
-element alternate.active {
-    background-color:           @background-alt;
-    text-color:                 @highlight;
-}
-element alternate.urgent {
-    background-color:           @background-alt;
-    text-color:                 @urgent;
-}
-
-/* --- mode switcher: drun / run / window / ssh --- */
-mode-switcher {
-    spacing:                    10px;
-    background-color:           transparent;
-}
-
-button {
-    padding:                    10px 12px;
-    border-radius:              10px;
-    background-color:           @background-alt;
-    text-color:                 @dim;
-    cursor:                     pointer;
-}
-
-button selected {
-    background-color:           @selected;
-    text-color:                 @background;
-}
-
-message {
-    padding:                    10px;
-    border-radius:              10px;
-    background-color:           @background-alt;
-}
-
-textbox {
-    background-color:           transparent;
-    text-color:                 @highlight;
-    vertical-align:             0.5;
 }
