@@ -38,47 +38,135 @@ path = sys.argv[1]
 
 
 def hexof(rgb):
-    return '#%02X%02X%02X' % tuple(int(c * 255 + 0.5) for c in rgb)
+    return '#%02X%02X%02X' % tuple(int(max(0, min(1, c)) * 255 + 0.5) for c in rgb)
+
+
+def clamp(v, lo, hi):
+    return lo if v < lo else hi if v > hi else v
+
+
+def hue_deg(h):
+    return (h * 360.0) % 360.0
+
+
+def is_blocked_hue(deg):
+    # green + cyan are intentionally excluded
+    return 70 <= deg <= 200
 
 
 try:
     im = Image.open(path).convert('RGB')
-    im.thumbnail((140, 140))
-    counts = Counter(im.quantize(colors=18).convert('RGB').getdata())
+    # Keep aspect but sample enough pixels for stable hue detection.
+    im.thumbnail((220, 220))
+    pixels = list(im.getdata())
 except Exception:
-    counts = Counter()
+    pixels = []
+
+# Bucket pixels by hue so a coherent accent color beats mixed muddy averages.
+buckets = {}
+for (r, g, b) in pixels:
+    rf, gf, bf = r / 255.0, g / 255.0, b / 255.0
+    h, s, v = colorsys.rgb_to_hsv(rf, gf, bf)
+    deg = hue_deg(h)
+    if is_blocked_hue(deg):
+        continue
+    # Ignore near-black/near-white/washed pixels that usually belong to background.
+    if v < 0.12 or v > 0.985:
+        continue
+    if s < 0.10:
+        continue
+
+    bucket = int(deg // 12) % 30  # 12-degree buckets
+    bkt = buckets.setdefault(bucket, {
+        'weight': 0.0, 'sat_sum': 0.0, 'val_sum': 0.0,
+        'r': 0.0, 'g': 0.0, 'b': 0.0, 'deg': 0.0, 'n': 0,
+    })
+
+    # Weight vivid, mid-bright pixels more than dark/gray background pixels.
+    vivid = (s ** 1.15)
+    mid = 1.0 - min(1.0, abs(v - 0.62) / 0.62)
+    w = vivid * (0.35 + 0.65 * mid)
+    bkt['weight'] += w
+    bkt['sat_sum'] += s * w
+    bkt['val_sum'] += v * w
+    bkt['r'] += rf * w
+    bkt['g'] += gf * w
+    bkt['b'] += bf * w
+    bkt['deg'] += deg * w
+    bkt['n'] += 1
 
 candidates = []
-for (r, g, b), weight in counts.items():
-    h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
-    deg = h * 360
-    if 70 <= deg <= 200:      # green + cyan are intentionally excluded
+for bkt in buckets.values():
+    w = bkt['weight']
+    if w <= 0 or bkt['n'] < 8:
         continue
-    if v < 0.16 or s < 0.28:
-        continue
-    candidates.append((weight, deg, (r / 255, g / 255, b / 255)))
+    rgb = (bkt['r'] / w, bkt['g'] / w, bkt['b'] / w)
+    avg_s = bkt['sat_sum'] / w
+    avg_v = bkt['val_sum'] / w
+    avg_deg = bkt['deg'] / w
+    # Prefer coherent vivid hues, but still allow a dominant less-saturated hue.
+    score = w * (0.45 + avg_s) * (0.70 + 0.30 * (1.0 - abs(avg_v - 0.60)))
+    candidates.append((score, avg_deg, rgb, avg_s, avg_v))
 
 candidates.sort(reverse=True)
-base = candidates[0][2] if candidates else (1.0, 0.69, 0.33)  # warm fallback
 
+# If no colorful bucket survived, fall back to overall average but keep hue sane.
+if not candidates:
+    r = g = b = n = 0.0
+    for (rr, gg, bb) in pixels:
+        rf, gf, bf = rr / 255.0, gg / 255.0, bb / 255.0
+        h, s, v = colorsys.rgb_to_hsv(rf, gf, bf)
+        deg = hue_deg(h)
+        if is_blocked_hue(deg) or v < 0.08:
+            continue
+        w = 0.2 + s
+        r += rf * w; g += gf * w; b += bf * w; n += w
+    if n > 0:
+        base = (r / n, g / n, b / n)
+        bh, bs, bv = colorsys.rgb_to_hsv(*base)
+        candidates = [(1.0, hue_deg(bh), base, bs, bv)]
+    else:
+        candidates = [(1.0, 345.0, (0.88, 0.34, 0.48), 0.72, 0.82)]
+
+# Pick best candidate; prefer stronger saturation when scores are close.
+best = candidates[0]
+if len(candidates) > 1:
+    top_score = candidates[0][0]
+    close = [c for c in candidates[:6] if c[0] >= top_score * 0.72]
+    # among close, prefer higher saturation, then score
+    close.sort(key=lambda c: (c[3], c[0]), reverse=True)
+    best = close[0]
+
+_score, _deg, base, base_s, base_v = best
 h, s, v = colorsys.rgb_to_hsv(*base)
+
+# Normalize for UI readability (clear accent, not muddy/dark).
+accent_s = clamp(max(s, base_s, 0.58), 0.58, 0.96)
+accent_v = clamp(max(v, 0.74), 0.74, 0.95)
+occupied_s = clamp(accent_s * 0.40, 0.20, 0.44)
+occupied_v = clamp(accent_v + 0.10, 0.86, 1.00)
+dim_s = clamp(accent_s * 0.20, 0.08, 0.24)
+dim_v = clamp(accent_v * 0.58, 0.40, 0.62)
 
 
 def variant(target_v, target_s):
-    # Fixed targets keep active / occupied / empty visually distinct even
-    # when the source wallpaper is already very bright and saturated.
-    return hexof(colorsys.hsv_to_rgb(h, target_s, target_v))
+    return hexof(colorsys.hsv_to_rgb(h, clamp(target_s, 0, 1), clamp(target_v, 0, 1)))
 
 
-accent = variant(0.88, 0.82)
-occupied = variant(1.00, 0.40)   # light tint of the same hue
-dim = variant(0.55, 0.18)        # dim, nearly neutral tint
+accent = variant(accent_v, accent_s)
+occupied = variant(occupied_v, occupied_s)
+dim = variant(dim_v, dim_s)
 
-warm = [c for c in candidates if c[1] >= 320 or c[1] <= 60]
-urgent = '#FF6B5C'
+# Urgent: prefer a warm/red candidate from wallpaper; else use readable red/magenta.
+warm = [c for c in candidates if (c[1] >= 315 or c[1] <= 35) and c[3] >= 0.18]
 if warm:
-    wh, ws, wv = colorsys.rgb_to_hsv(*warm[0][2])
-    urgent = hexof(colorsys.hsv_to_rgb(wh, 0.78, 0.85))
+    wc = warm[0]
+    wh, ws, wv = colorsys.rgb_to_hsv(*wc[2])
+    urgent = hexof(colorsys.hsv_to_rgb(wh, clamp(max(ws, 0.68), 0.62, 0.92), clamp(max(wv, 0.80), 0.74, 0.94)))
+else:
+    # Keep red-ish urgent when accent is far from red; still coherent.
+    urgent_h = h if (hue_deg(h) >= 315 or hue_deg(h) <= 35) else 0.0
+    urgent = hexof(colorsys.hsv_to_rgb(urgent_h, 0.80, 0.88))
 
 print('ACCENT=%s' % accent)
 print('OCCUPIED=%s' % occupied)

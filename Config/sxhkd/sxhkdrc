@@ -2,7 +2,7 @@ super + Return
 	kitty
 
 super + d
-	/usr/bin/rofi -show drun
+	~/.config/bin/launcher-ui.py --mode=apps
 
 super + Escape
 	pkill -USR1 -x sxhkd
@@ -80,4 +80,4 @@ super + w
 
 # Wallpaper gallery (pick image, palette follows)
 super + shift + w
-    ~/.config/rofi/bin/wallpaper-picker
+    ~/.config/bin/launcher-ui.py --mode=wallpapers
